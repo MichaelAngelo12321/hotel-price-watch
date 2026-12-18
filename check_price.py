@@ -142,6 +142,16 @@ def main():
     price, original, newsletter = found
     last = old.get("price")
 
+    if NTFY_TOPIC and not old.get("start_sent"):
+        # Pierwsze uruchomienie z ustawionym tematem: potwierdzenie, że powiadomienia działają.
+        notify("Pilnuję ceny – Seaside Park", "Start monitoringu. Dam znać, gdy cena się zmieni.\n\n"
+               + price_lines(price, original, newsletter), tags=["eyes"])
+        state["start_sent"] = True
+        if last is None:
+            last = price
+            state.update({"available": True, "price": price, "original_price": original,
+                          "newsletter_price": newsletter})
+
     if last is None:
         notify("Pilnuję ceny – Seaside Park", "Start monitoringu. Dam znać, gdy cena się zmieni.\n\n"
                + price_lines(price, original, newsletter), tags=["eyes"])
