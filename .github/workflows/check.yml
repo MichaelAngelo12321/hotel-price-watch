@@ -1,0 +1,36 @@
+name: Sprawdź cenę
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # co 15 minut (GitHub potrafi opóźnić start o kilka-kilkanaście minut)
+  workflow_dispatch:          # ręczne uruchomienie z zakładki Actions
+
+permissions:
+  contents: write             # zapis state.json z ostatnią ceną
+
+concurrency:
+  group: price-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sprawdź cenę
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python3 check_price.py
+
+      - name: Zapisz ostatnią cenę
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain state.json)" ]; then
+            git config user.name "price-watch-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state.json
+            git commit -m "Aktualizacja ceny"
+            git push
+          fi
