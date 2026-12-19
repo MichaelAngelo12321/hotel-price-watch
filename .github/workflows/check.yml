@@ -1,8 +1,7 @@
 name: Sprawdź cenę
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"   # co 15 minut (GitHub potrafi opóźnić start o kilka-kilkanaście minut)
+  # Harmonogram przeniesiony na VPS (cron co 15 minut). Tu zostaje tylko ręczne uruchomienie.
   workflow_dispatch:          # ręczne uruchomienie z zakładki Actions
     inputs:
       test:
