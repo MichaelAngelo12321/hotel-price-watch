@@ -8,7 +8,7 @@ gdy cena zmieni się o co najmniej 10 zł (w dół albo w górę), albo gdy ofer
 
 1. Zainstaluj darmową aplikację **ntfy** (Google Play / App Store).
 2. Kliknij **+** (Subscribe to topic) i wpisz nazwę tematu, którą dostaniesz ode mnie.
-3. Gotowe. Kliknięcie powiadomienia otwiera stronę rezerwacji hotelu.
+3. Gotowe. Kliknięcie powiadomienia otwiera od razu tę ofertę, z datami, dzieckiem i wyróżnionym pokojem Deluxe Double.
 
 ## Ustawienia
 

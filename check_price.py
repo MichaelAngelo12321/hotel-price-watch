@@ -31,10 +31,22 @@ NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "")
 STATE_FILE = Path(os.environ.get("STATE_FILE", Path(__file__).with_name("state.json")))
 
 API_URL = f"https://booking.profitroom.com/api/{HOTEL}/availability"
-BOOKING_URL = (
-    f"https://booking.profitroom.com/pl/{HOTEL}/pricelist/offers"
-    f"?check-in={CHECK_IN}&check-out={CHECK_OUT}&r1_adults={ADULTS}&currency=PLN"
-)
+CHILD_AGE_GROUPS = [(0, 6), (7, 12)]  # grupy wiekowe dzieci w tym hotelu (od 13 lat liczy się jak dorosły)
+
+
+def booking_url():
+    """Link z powiadomienia: od razu ta oferta, z wyróżnionym pokojem, datami i dzieckiem."""
+    params = [("check-in", CHECK_IN), ("check-out", CHECK_OUT), ("r1_adults", ADULTS)]
+    for lo, hi in CHILD_AGE_GROUPS:
+        count = sum(lo <= age <= hi for age in CHILDREN_AGES)
+        if count:
+            params.append((f"r1_child{lo}-{hi}", count))
+    params += [("currency", "PLN"), ("offer-id", OFFER_ID), ("room-id", ROOM_ID)]
+    return (f"https://booking.profitroom.com/pl/{HOTEL}/pricelist/offers/{OFFER_ID}?"
+            + urllib.parse.urlencode(params))
+
+
+BOOKING_URL = booking_url()
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 
