@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/15 * * * *"   # co 15 minut (GitHub potrafi opóźnić start o kilka-kilkanaście minut)
   workflow_dispatch:          # ręczne uruchomienie z zakładki Actions
+    inputs:
+      test:
+        description: "Wyślij powiadomienie testowe z aktualną ceną"
+        type: boolean
+        default: false
 
 permissions:
   contents: write             # zapis state.json z ostatnią ceną
@@ -22,6 +27,7 @@ jobs:
       - name: Sprawdź cenę
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TEST_NOTIFY: ${{ inputs.test }}
         run: python3 check_price.py
 
       - name: Zapisz ostatnią cenę

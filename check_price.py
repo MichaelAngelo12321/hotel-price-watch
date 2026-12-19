@@ -142,6 +142,9 @@ def main():
     price, original, newsletter = found
     last = old.get("price")
 
+    if os.environ.get("TEST_NOTIFY") == "true":
+        notify("Test – powiadomienia działają", price_lines(price, original, newsletter), tags=["white_check_mark"])
+
     if NTFY_TOPIC and not old.get("start_sent"):
         # Pierwsze uruchomienie z ustawionym tematem: potwierdzenie, że powiadomienia działają.
         notify("Pilnuję ceny – Seaside Park", "Start monitoringu. Dam znać, gdy cena się zmieni.\n\n"
